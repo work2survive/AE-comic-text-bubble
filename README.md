@@ -15,6 +15,19 @@ Test **AE Comic Text Bubble** directly in your browser without opening After Eff
 
 **[Launch Live Web Simulator](https://work2survive.github.io/AE_JS_builder/?jsx=AE_Comic_Text_Bubble.jsx&autobuild=true)**
 
+### Live Demo Screenshots
+
+[![Multi-Shape Balloon Showcase in Live Demo](screenshots/demo_balloon_shapes.png)](https://work2survive.github.io/AE_JS_builder/?jsx=AE_Comic_Text_Bubble.jsx&autobuild=true)
+*Multi-shape comic stage in the Live Simulator (**Electric**, **Blocky**, **Classic Rounded Speech**, and **Bubble Lines**) alongside the responsive 2-column **Balloon** tab.*
+
+| Tail-First Burst & Draggable Null Target (`Tail` Tab) | `Rovi` Inner-Glow Stroke Fill Transition (`In / Out` Tab) |
+| :---: | :---: |
+| [![Explosion Shout with Null Object Tail Target](screenshots/demo_tail_null_target.png)](https://work2survive.github.io/AE_JS_builder/?jsx=AE_Comic_Text_Bubble.jsx&autobuild=true) | [![Rovi Inner-Glow Stroke Fill Animation](screenshots/demo_inout_rovi_animation.png)](https://work2survive.github.io/AE_JS_builder/?jsx=AE_Comic_Text_Bubble.jsx&autobuild=true) |
+| *Tail-first **Explosion / Shout** burst with uncut spikes and a swooping **Curved Triangle** tail locked onto a draggable After Effects **Null Object**.* | *Mid-transition **Rovi** style: typewriter text + outer stroke trimming from the tail tip + concentric inner-glow stroke bands expanding inward to fill.* |
+
+[![Thought Cloud, Wobbly Outline & Unified Seed Tab](screenshots/demo_seed_wobbly_cloud.png)](https://work2survive.github.io/AE_JS_builder/?jsx=AE_Comic_Text_Bubble.jsx&autobuild=true)
+***Thought Cloud** and hand-drawn **Wobbly** balloons controlled by a single reproducible number in the **Seed** tab (`Copy`, `Paste`, and live `Re-Shuffle Seed`).*
+
 ---
 
 ## Overview & Ecosystem Architecture
@@ -37,14 +50,14 @@ Text layers can be freely combined with:
 
 ### 1. Top Bar: Full Preset Management
 Manage reusable comic styles right at the top of the panel:
-- **Store**: Save current balloon, tail, appearance, and In/Out settings under a custom name.
+- **Store**: Save current balloon, tail, appearance, In/Out, and Seed settings under a custom name.
 - **Rename**: Rename any existing preset in place.
 - **Delete**: Remove unwanted presets cleanly.
 - **Open**: Import single-preset or multi-preset `.json` files from disk.
 - **Download**: Export/download the selected preset as a portable `.json` file.
 
 ### 2. Tab 1 — `Balloon` (Geometry, Universal Wobbly & Exterior Padding)
-- **7 Parametric Balloon Geometries**:
+- **8 Parametric Balloon Geometries**:
   - **Square**: Crisp comic caption / sharp rectangular dialogue box.
   - **Rounded Corners**: Exact cubic Bézier rounded rectangle with adjustable **Corner Radius**.
   - **Electric**: Classic 6-sided angular pointed-end comic / radio balloon (`<--->`) with flat horizontal top & bottom edges, pointed left/right side chevrons (**Electric Point (%)** `10–150%`, **Electric Skew (%)** `-75%` to `+75%`), automatic text clearance guard, and optional circular fillet **Corner Radius**.
@@ -52,9 +65,10 @@ Manage reusable comic styles right at the top of the panel:
   - **Explosion / Shout**: Calculates tail insert points on the base balloon perimeter **first** and divides the remaining space into exact **constant-width** uncut spikes (**Burst Spikes**), with **Spike Depth (%)** scaled strictly relative to each individual spike's width and **Spike Width Rand (%)** to randomize widths while preserving exact spike count.
   - **Wobbly**: Organic undulating / wobbly rounded-rectangle comic balloon with smooth $G^1$ continuous Bézier waves and full rounded-shoulder corner preservation (**Corner Radius**).
   - **Bubble Lines**: Measures each individual visual text line (respecting Left / Center / Right justification and paragraph wrapping) and merges thick padded line-highlight bands into a single unified contour with smooth outer corners and inner step fillets (**Corner Radius**).
+  - **Blocky**: Like **Bubble Lines**, except contiguous text lines whose width difference is `<= 10%` are automatically grouped into a single flush rectangular block while lines differing by `> 10%` form clean stepped transitions (**Corner Radius**).
 - **Wobbly Outline (`All Shapes — 0 = Crisp`)**:
-  - Dedicated panel available across **all 7 balloon shapes** with **Wobbly Waves** (`0..36`), width-relative **Wave Depth (%)** (`0..50%`), and **Wave Width Rand (%)** (`0..100%`).
-  - Set Waves or Depth to **`0`** for a crisp outline, or raise above `0` to give any shape (`Square`, `Rounded Corners`, `Electric`, `Cloud`, `Explosion`, `Wobbly`, or `Bubble Lines`) a hand-drawn wobbly contour while preserving sharp vertices, cusps, spike tips, and rounded corners.
+  - Dedicated panel available across **all 8 balloon shapes** with **Wobbly Waves** (`0..36`), width-relative **Wave Depth (%)** (`0..50%`), and **Wave Width Rand (%)** (`0..100%`).
+  - Set Waves or Depth to **`0`** for a crisp outline, or raise above `0` to give any shape (`Square`, `Rounded Corners`, `Electric`, `Cloud`, `Explosion`, `Wobbly`, `Bubble Lines`, or `Blocky`) a hand-drawn wobbly contour while preserving sharp vertices, cusps, spike tips, and rounded corners.
 - **Exterior Padding (`Padding X`, `Padding Y`)**: Expands balloon space around the rendered text bounds while keeping both the Text Box and Balloon Anchor Points centered horizontally & vertically.
 
 ### 3. Tab 2 — `Tail` (Styles & Dual Placement Methods)
@@ -63,12 +77,12 @@ Every tail style works with **any** balloon geometry regardless of preset:
   - **None**: Closed standalone balloon / caption box.
   - **Line**: Single comic pointer line from the perimeter to the tail target.
   - **Triangle Sharp**: Seamless sharp speech wedge spliced directly into the balloon perimeter (zero internal seam line).
-  - **Curved Triangle**: Classic swooping comic horn spliced seamlessly into the balloon perimeter using paired cubic Bézier curves with a convex outer belly, concave inner arc, and configurable **Tail Curve (%)** (`-100%` to `+100%`).
+  - **Curved Triangle**: Classic swooping comic horn spliced seamlessly into the balloon perimeter using paired cubic Bézier curves with a convex outer belly, concave inner arc, and deterministic **Tail Curve (%)** (`-100%` to `+100%`).
   - **Lightning Shaped**: Non-self-intersecting zig-zag radio/electronic comic bolt spliced seamlessly into the balloon perimeter.
   - **Thinking Clouds**: Chain of diminishing circular cloud puffs leading toward the thinker.
 - **2 Tail Placement Methods**:
   1. **`1. Trim Paths Perimeter (%)`**:
-     - Split 2-column layout with a full-column interactive **Perimeter Preview Widget** on the left (click or drag anywhere around the balloon outline) and **Position (%)**, **Tail Start Width** (`0.1` to `4.0`), and **Offset (°)** (`0%` = Top, `25%` = Right, `50%` = Bottom, `75%` = Left) stacked in the right column, plus **Tail Length (px)**, **Tip Slant (°)**, and **Tail Curve (%)** below.
+     - Split 2-column layout with a full-column interactive **Perimeter Preview Widget** on the left (click or drag anywhere around the balloon outline) and **Position (%)**, constant perpendicular **Tail Start Width** (`0.1` to `4.0`), and **Offset (°)** (`0%` = Top, `25%` = Right, `50%` = Bottom, `75%` = Left) stacked in the right column, plus **Tail Length (px)**, **Tip Slant (°)**, and **Tail Curve (%)** below.
   2. **`2. Null Object Target (Closest Pt)`**:
      - Creates a draggable After Effects Null Object (`comp.layers.addNull()`, `"Tail Target <HEX>"`, `guideLayer = true` so it never renders in final output) in the active composition.
      - Connects the **very tip of the tail** directly to the Null Object's coordinates while placing the **tail origin** at the **closest point (shortest Euclidean distance)** on the balloon perimeter (works seamlessly in both Precomp and Non-Precomp modes, including tail-first `Cloud` and `Explosion` balloons).
@@ -98,7 +112,14 @@ Every tail style works with **any** balloon geometry regardless of preset:
   3. **Sparse Dotted to Solid**: Typewriter text + Balloon stroke appearing from a very sparse dotted line and coalescing smoothly into a solid stroke + Fill gaining in opacity.
   4. **Rovi**: Typewriter text + Balloon stroke growing symmetrically from the **tip of the tail** (`Trim Paths`) + Fill rendered as a **masked inner-glow stroke** (`ADBE Mask Parade`) that follows the growing perimeter and expands inward toward the center — getting thicker and more opaque until the entire balloon interior is filled.
 
-### 6. Bottom Bar — Precomp, Idempotent Build / Update & Full Reversal
+### 6. Tab 5 — `Seed` (Unified Deterministic Randomness)
+- Unifies all randomized elements in the script (**Cloud** puff widths, **Explosion** spike widths, and **Wobbly** wave widths & depths) under a single reproducible 32-bit integer seed.
+- Includes a copy-pasteable **Seed** field, cross-platform **`Copy`** and **`Paste`** buttons, **`Re-Shuffle Seed`**, and **`Auto-Update Active Balloon on Seed Change`**.
+
+### 7. Tab 6 — `Tips` (Companion Scripts & GitHub Links)
+- Direct one-click links and recommended workflow order for combining with **[AE-advanced-text-wrap](https://github.com/work2survive/AE-advanced-text-wrap)**, **[AE-Text-Highlight](https://github.com/work2survive/AE-Text-Highlight)**, and **[AE-replace-color-emojis](https://github.com/work2survive/AE-replace-color-emojis)**, plus quick links to the repository and issue tracker for updates or feature requests.
+
+### 8. Bottom Bar — Precomp, Idempotent Build / Update & Full Reversal
 - **Make Precomp (`"comic balloon <HEX>"`)**: Checked by default (`true`). Precomposes the centered Text Layer + linked Balloon child (and any attached Emoji / Highlight layers) into an isolated precomposition named `"comic balloon " + 4-digit HEX`. Uncheck at any time to keep or unpack layers directly in the main composition.
 - **Original State Stored in Effects**: Pristine text content, box properties, and original Transform (`Position`, `Anchor Point`, `Scale`, `Rotation`) are stored in Effect Controls (`Comic Balloon State`, `CB Orig Position`, `CB Orig Anchor`, `CB Orig Scale`, `CB Orig Rotation`, `CB Orig Box Size`).
 - **Build / Update Balloon**: Creates a new balloon or updates an existing balloon / precomp in place without visual drift.
